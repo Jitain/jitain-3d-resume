@@ -53,3 +53,7 @@
 .hero-kicker{top:9%!important;z-index:5}
 .hero-bubble{top:16%}
 @media(max-width:700px){.hero-kicker{top:10%!important}.hero-bubble{top:18%}}
+
+.hero-person{top:17%}
+.hero-avatar-wrap{width:min(260px,54vw,calc(48svh*364/785))}
+@media(max-width:700px){.hero-person{top:18%}.hero-avatar-wrap{width:min(220px,52vw,calc(44svh*364/785))}}
