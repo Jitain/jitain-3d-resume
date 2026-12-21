@@ -66,12 +66,12 @@ const tick=()=>{x+=(tx-x)*.06;y+=(ty-y)*.06;const r=fig.getBoundingClientRect(),
  requestAnimationFrame(tick)};tick();})();
 
 if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
- const tl=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"+=130%",scrub:1,pin:true,anticipatePin:1}});
- tl.to(".hero-title,.hero-kicker,.hero-bottom,.scroll-cue",{opacity:0,y:-40,duration:.35},0)
-   .to(".hero-person",{y:"6vh",scale:1.12,duration:.5,ease:"power2.inOut"},0)
-   .to(".pose-center,.pose-left,.pose-right,.hero-bubble",{opacity:0,duration:.18},.32)
-   .to(".pose-desk",{opacity:1,duration:.22},.42)
-   .to(".monitor-flash",{opacity:1,duration:.07,yoyo:true,repeat:3},.62)
-   .to(".hero-person",{y:"10vh",scale:1.22,duration:.3},.65)
-   .to(".monitor-flash",{opacity:0,duration:.12},.9);
+ const vid=document.querySelector("#hero-video");
+ const tl=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"+=160%",scrub:.6,pin:true,anticipatePin:1,
+  onUpdate:self=>{if(vid&&vid.duration)vid.currentTime=self.progress*vid.duration;}}});
+ tl.to(".hero-title,.hero-kicker,.hero-bottom,.scroll-cue,.hero-bubble",{opacity:0,y:-40,duration:.18},0)
+   .to(".hero-person",{opacity:0,scale:.94,duration:.16},.02)
+   .to(".hero-video",{opacity:1,duration:.16},.04)
+   .to({},{duration:.72})
+   .to(".hero-video",{opacity:0,duration:.14},.9);
 }
