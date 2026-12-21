@@ -19,7 +19,7 @@ if(hero&&!reducedMotion){
  addEventListener("deviceorientation",e=>{if(e.gamma!=null){tx=Math.max(-1,Math.min(1,e.gamma/28));ty=Math.max(-1,Math.min(1,(e.beta-45)/28))}},{passive:true});
  const tick=()=>{x+=(tx-x)*.07;y+=(ty-y)*.07;const bob=Math.sin(performance.now()*.0016)*3;
   hero.style.transform="translate3d(calc(-50% + "+(x*10)+"px),"+(y*6+bob)+"px,0)";
-  if(wrap)wrap.style.transform="rotateY("+(x*16)+"deg) rotateX("+(-y*8)+"deg) translateX("+(x*14)+"px)";
+  if(wrap)wrap.style.transform="rotateY("+(x*16)+"deg) rotateX("+(-y*8)+"deg) translateX("+(-36+x*14)+"px)";
   if(head)head.style.transform="rotate("+(x*5)+"deg) translate("+(x*6)+"px,"+(y*4)+"px)";
   if(bubble)bubble.style.transform="translateZ(70px) translate("+(x*16)+"px,"+(y*10-bob*.5)+"px) rotate("+(x*3)+"deg)";
   const pl=hero.querySelector(".pose-left"),pr=hero.querySelector(".pose-right"),pc=hero.querySelector(".pose-center");
