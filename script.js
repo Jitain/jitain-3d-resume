@@ -22,7 +22,7 @@ if(hero&&!reducedMotion){
   if(head)head.style.transform="rotate("+(x*5)+"deg) translate("+(x*6)+"px,"+(y*4)+"px)";
   if(bubble)bubble.style.transform="translateZ(70px) translate("+(x*16)+"px,"+(y*10-bob*.5)+"px) rotate("+(x*3)+"deg)";
   const pl=hero.querySelector(".pose-left"),pr=hero.querySelector(".pose-right"),pc=hero.querySelector(".pose-center");
-  if(pl)pl.style.opacity=x<-.12?1:0; if(pr)pr.style.opacity=x>.12?1:0; if(pc)pc.style.opacity=Math.abs(x)<=.12?1:0;
+  if(scrollY<60){if(pl)pl.style.opacity=x<-.12?1:0; if(pr)pr.style.opacity=x>.12?1:0; if(pc)pc.style.opacity=Math.abs(x)<=.12?1:0;}
   if(title)title.style.transform="translate("+(-x*22)+"px,"+(-y*12)+"px)";
   requestAnimationFrame(tick)};
  tick();
