@@ -16,7 +16,6 @@ if(hero&&!reducedMotion){
  const set=(cx,cy)=>{tx=Math.max(-1,Math.min(1,(cx/innerWidth-.5)*2));ty=Math.max(-1,Math.min(1,(cy/innerHeight-.5)*2))};
  addEventListener("pointermove",e=>set(e.clientX,e.clientY),{passive:true});
  addEventListener("touchmove",e=>{if(e.touches[0])set(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
- addEventListener("deviceorientation",e=>{if(e.gamma!=null){tx=Math.max(-1,Math.min(1,e.gamma/28));ty=Math.max(-1,Math.min(1,(e.beta-45)/28))}},{passive:true});
  const tick=()=>{x+=(tx-x)*.14;y+=(ty-y)*.14;const bob=Math.sin(performance.now()*.0016)*3;
   hero.style.transform="translate3d(calc(-50% + "+(x*10)+"px),"+(y*6+bob)+"px,0)";
   if(wrap)wrap.style.transform="rotateY("+(x*16)+"deg) rotateX("+(-y*8)+"deg) translateX(calc(-17% + "+(x*14)+"px))";
