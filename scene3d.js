@@ -37,7 +37,7 @@ function pointerMove(e){const rect=canvas.getBoundingClientRect();pointer.x=((e.
 canvas.addEventListener("pointermove",pointerMove);canvas.addEventListener("pointerleave",()=>{pointer.set(9,9);targetX=targetY=0;down=false});
 canvas.addEventListener("pointerdown",e=>{down=true;prevX=e.clientX;prevY=e.clientY;canvas.setPointerCapture?.(e.pointerId)});
 canvas.addEventListener("pointerup",()=>down=false);
-canvas.addEventListener("wheel",e=>{e.preventDefault();camZ=Math.min(18,Math.max(7,camZ+e.deltaY*.01))},{passive:false});
+canvas.addEventListener("wheel",e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();camZ=Math.min(18,Math.max(7,camZ+e.deltaY*.01))},{passive:false});
 let pinchD=0;canvas.addEventListener("touchmove",e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinchD)camZ=Math.min(18,Math.max(7,camZ-(d-pinchD)*.03));pinchD=d}},{passive:true});
 canvas.addEventListener("touchend",()=>pinchD=0);
 let camZ=12;function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camZ=w<600?15:12;camera.updateProjectionMatrix()}
