@@ -13,3 +13,10 @@
 .desk-visual{background:radial-gradient(ellipse at 50% 54%,rgba(68,178,180,.14),transparent 67%)}
 .desk-visual img{mix-blend-mode:normal;mask-image:none;-webkit-mask-image:none;filter:drop-shadow(0 24px 44px rgba(0,0,0,.6))}
 @media(max-width:700px){.hero-person{width:78vw;height:60%;top:11%;transform:translateX(-50%)}.hero-bubble{left:64%;font-size:12px;padding:7px 11px}}
+
+.hero-person{display:block}
+.hero-avatar-wrap{width:min(340px,72vw);height:100%;margin:0 auto;aspect-ratio:auto}
+.hero-person img.hero-avatar{object-position:center bottom}
+.desk-visual img{position:relative;z-index:2;mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important;opacity:1!important}
+.hero-person img{mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important;opacity:1!important}
+@media(min-width:701px){.hero-avatar-wrap{width:min(380px,34vw)}}
