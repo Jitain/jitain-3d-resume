@@ -27,7 +27,7 @@ if(window.gsap&&window.ScrollTrigger&&!reducedMotion){
  gsap.fromTo(".timeline-track span",{scaleY:0},{scaleY:1,ease:"none",scrollTrigger:{trigger:".timeline",start:"top 75%",end:"bottom 65%",scrub:true}});
  gsap.fromTo(".timeline-item",{opacity:0,x:35},{opacity:1,x:0,stagger:.18,duration:.7,ease:"power2.out",scrollTrigger:{trigger:".timeline",start:"top 78%",once:true}});
  gsap.to(".desk-visual img",{y:-24,ease:"none",scrollTrigger:{trigger:".what-section",start:"top bottom",end:"bottom top",scrub:true}});
- gsap.to(".hero-person",{scale:.84,y:70,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+ gsap.to(".hero-person img",{scale:.84,y:70,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
 }
 const canvas=$("#snake-canvas"),ctx=canvas.getContext("2d"),cols=20,rows=13,cell=16;let snake,food,dir,queued,score,timer,running=false;const overlay=$("#snake-overlay"),scoreNode=$("#snake-score");
 function foodAt(){do{food={x:Math.floor(Math.random()*cols),y:Math.floor(Math.random()*rows)}}while(snake.some(p=>p.x===food.x&&p.y===food.y))}
