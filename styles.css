@@ -60,3 +60,5 @@
 
 .hero-person img.pose-desk{opacity:0;object-fit:contain}
 .monitor-flash{position:absolute;left:8%;right:8%;top:38%;height:34%;background:radial-gradient(ellipse,rgba(160,240,255,.95),rgba(80,180,255,.35) 55%,transparent 75%);opacity:0;pointer-events:none;filter:blur(8px);z-index:3}
+
+.hero-person img.pose-desk{transform:scale(1.55)}
