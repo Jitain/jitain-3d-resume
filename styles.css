@@ -49,3 +49,7 @@
 
 .hero-avatar-wrap{transform:translateX(-17%)}
 .hero-title{left:0;width:100%;text-align:center}
+
+.hero-kicker{top:9%!important;z-index:5}
+.hero-bubble{top:16%}
+@media(max-width:700px){.hero-kicker{top:10%!important}.hero-bubble{top:18%}}
