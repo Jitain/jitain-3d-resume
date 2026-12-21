@@ -72,6 +72,7 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion: redu
  tl.to(".hero-title,.hero-kicker,.hero-bottom,.scroll-cue,.hero-bubble",{opacity:0,y:-40,duration:.18},0)
    .to(".hero-person",{opacity:0,scale:.94,duration:.16},.02)
    .to(".hero-video",{opacity:1,duration:.16},.04)
-   .to({},{duration:.72})
-   .to(".hero-video",{opacity:0,duration:.14},.9);
+   .to(".video-caption",{opacity:1,y:-16,duration:.2},.38)
+   .to({},{duration:.42})
+   .to(".hero-video,.video-caption",{opacity:0,duration:.14},.9);
 }
