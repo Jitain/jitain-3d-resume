@@ -18,9 +18,9 @@ if(hero&&!reducedMotion){
  addEventListener("touchmove",e=>{if(e.touches[0])set(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
  addEventListener("deviceorientation",e=>{if(e.gamma!=null){tx=Math.max(-1,Math.min(1,e.gamma/28));ty=Math.max(-1,Math.min(1,(e.beta-45)/28))}},{passive:true});
  const tick=()=>{x+=(tx-x)*.07;y+=(ty-y)*.07;const bob=Math.sin(performance.now()*.0016)*8;
-  hero.style.transform="translate3d(calc(-50% + "+(x*34)+"px),"+(y*20+bob)+"px,0)";
+  hero.style.transform="translate3d(calc(-50% + "+(x*24)+"px),"+(y*14+bob)+"px,0)";
   if(wrap)wrap.style.transform="rotateY("+(x*17)+"deg) rotateX("+(-y*10)+"deg)";
-  if(head)head.style.transform="rotate("+(x*7)+"deg) translate("+(x*10)+"px,"+(y*6)+"px)";
+  if(head)head.style.transform="rotate("+(x*5)+"deg) translate("+(x*6)+"px,"+(y*4)+"px)";
   if(bubble)bubble.style.transform="translateZ(70px) translate("+(x*16)+"px,"+(y*10-bob*.5)+"px) rotate("+(x*3)+"deg)";
   if(title)title.style.transform="translate("+(-x*22)+"px,"+(-y*12)+"px)";
   requestAnimationFrame(tick)};
