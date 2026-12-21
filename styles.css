@@ -46,3 +46,6 @@
 .hero-bubble{left:72%;top:8%}
 .hero-title{opacity:.9}
 @media(max-width:700px){.hero-person{top:14%}.hero-avatar-wrap{width:min(240px,56vw,calc(48svh*364/785))}.hero-bubble{left:66%}}
+
+.hero-avatar-wrap{transform:translateX(-36px)}
+.hero-title{left:0;width:100%;text-align:center}
