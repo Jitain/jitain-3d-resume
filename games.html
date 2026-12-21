@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050609">
+<meta name="description" content="Mini-games by Jitain Arora — Snake, Breakout, Memory Match, Reaction Timer, Whack-a-Bug and Typing Speed.">
+<title>Games — Jitain Arora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=33">
+<style>
+body{background:radial-gradient(ellipse at 50% 0%,rgba(35,100,125,.22),transparent 55%),#000}
+.games-page{max-width:var(--max);margin:auto;padding:120px 30px 80px}
+.games-head .back{font:10px var(--mono);letter-spacing:.16em;color:var(--mint)}
+.games-head h1{font-size:clamp(42px,6vw,72px);line-height:1.05;letter-spacing:-.06em;margin:22px 0 10px}
+.games-head p{color:var(--muted);max-width:560px}
+.games-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
+.gcard{padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
+.gcard label{font:9px var(--mono);letter-spacing:.16em;color:var(--mint)}
+.gcard h2{font-size:24px;margin:8px 0 4px;letter-spacing:-.03em}
+.gcard .desc{color:var(--muted);font-size:13px;margin:0 0 16px}
+.gstatus{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:11px var(--mono);color:var(--muted);margin:14px 0}
+.gstatus b{color:var(--mint)}
+.gbtns{display:flex;gap:8px;flex-wrap:wrap}
+.gbtn{background:#1b3340;color:var(--mint);border:1px solid #385567;padding:9px 16px;border-radius:6px;font-size:12px;font-weight:700;min-height:40px}
+.gbtn:hover{border-color:var(--mint)}
+.gbtn.primary{background:var(--mint);color:#071117;border-color:var(--mint)}
+canvas.board{display:block;width:100%;height:auto;background:#09111a;border:1px solid rgba(120,153,255,.16);border-radius:10px;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,52px);gap:4px;justify-content:center;margin-top:12px}
+.dpad button{height:44px;background:#172535;color:var(--mint);border:1px solid #33465a;border-radius:8px;font-size:18px}
+.dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .down{grid-column:2;grid-row:2}.dpad .right{grid-column:3;grid-row:2}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mem-card{aspect-ratio:1;border:1px solid #33465a;border-radius:8px;background:#172535;color:var(--mint);font-size:28px;display:grid;place-items:center;transition:transform .18s,background .18s}
+.mem-card.flipped,.mem-card.matched{background:#1b3a3d;border-color:var(--mint)}
+.mem-card.matched{opacity:.55}
+.reaction-stage{width:100%;min-height:210px;border:1px solid #33445b;border-radius:10px;background:#19283a;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:20px;text-align:center}
+.reaction-stage b{font-size:24px}.reaction-stage small{color:#d0d9e4}
+.reaction-stage[data-state=waiting]{background:#653b2b}
+.reaction-stage[data-state=go]{background:#176c52}
+.reaction-stage[data-state=early]{background:#55314a}
+.whack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hole{aspect-ratio:1.25;border:1px solid #33465a;border-radius:10px;background:radial-gradient(ellipse at 50% 78%,#05080d 34%,#172535 36%);font-size:38px;display:grid;place-items:center}
+.hole.bug{background:radial-gradient(ellipse at 50% 78%,#123a3d 34%,#1b3a3d 36%);border-color:var(--mint)}
+.type-sentence{font-size:18px;line-height:1.7;background:#09111a;border:1px solid rgba(120,153,255,.16);border-radius:10px;padding:16px;min-height:92px}
+.type-sentence .ok{color:var(--mint)}.type-sentence .bad{color:#ff7b93;background:rgba(255,90,120,.14)}
+.type-sentence .cur{text-decoration:underline;text-underline-offset:4px}
+#type-input{width:100%;margin-top:12px;background:#0c1018;color:var(--text);border:1px solid #33465a;border-radius:8px;padding:13px;font:15px var(--sans)}
+#type-input:focus{outline:2px solid var(--mint);outline-offset:2px}
+.games-foot{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.games-foot a{color:var(--mint);font:10px var(--mono);letter-spacing:.16em}
+.khint{font:10px var(--mono);color:#7f8da0;letter-spacing:.04em;margin:14px 0 0}
+.khint b{color:var(--mint);font-weight:500}
+.mem-card:focus-visible,.hole:focus-visible,.reaction-stage:focus-visible,.dpad button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.mem-card:focus{border-color:var(--mint)}
+.hole{position:relative}
+.hole::after{content:attr(data-key);position:absolute;top:6px;left:9px;font:10px var(--mono);color:#66758a}
+@media(max-width:820px){.games-grid{grid-template-columns:1fr}.games-page{padding:104px 18px 60px}.gcard{padding:20px}}
+</style>
+<script src="games.js?v=33" defer></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><b>JA</b><span>JITAIN ARORA<small>PRODUCT · TECHNOLOGY</small></span></a><nav aria-label="Games navigation"><a href="index.html">← Back to portfolio</a></nav></header>
+<main class="games-page">
+<div class="games-head">
+<a class="back" href="index.html">← BACK TO PORTFOLIO</a>
+<h1>The Playground.<br><span class="gradient">Six little games.</span></h1>
+<p>No downloads, no sign-in — every game works with mouse, keyboard and touch. Pick one and play.</p>
+</div>
+
+<div class="games-grid">
+
+<article class="gcard" id="game-snake">
+<label>GAME 01 · ARCADE</label><h2>🐍 Snake</h2>
+<p class="desc">Eat the mint dots, grow longer, don't bite yourself. Arrow keys / WASD, swipe, or the buttons.</p>
+<canvas class="board" id="snake-canvas" width="400" height="400" aria-label="Snake game board"></canvas>
+<div class="dpad" aria-label="Snake direction buttons">
+<button class="up" data-sdir="up" aria-label="Up">↑</button>
+<button class="left" data-sdir="left" aria-label="Left">←</button>
+<button class="down" data-sdir="down" aria-label="Down">↓</button>
+<button class="right" data-sdir="right" aria-label="Right">→</button>
+</div>
+<div class="gstatus"><span>Score <b id="snake-score">0</b></span><span>Best <b id="snake-best">0</b></span><span id="snake-status">Press Start</span></div>
+<div class="gbtns"><button class="gbtn primary" id="snake-start">Start</button><button class="gbtn" id="snake-reset">Reset ↻</button></div>
+<p class="khint">⌨️ <b>← ↑ ↓ →</b> or <b>W A S D</b> to steer · swipe / buttons on touch</p>
+</article>
+
+<article class="gcard" id="game-breakout">
+<label>GAME 02 · ARCADE</label><h2>🧱 Breakout</h2>
+<p class="desc">Move the paddle with your mouse or finger and smash every brick. You have 3 lives.</p>
+<canvas class="board" id="breakout-canvas" width="480" height="360" aria-label="Breakout game board"></canvas>
+<div class="gstatus"><span>Score <b id="breakout-score">0</b></span><span>Lives <b id="breakout-lives">3</b></span><span id="breakout-status">Press Start</span></div>
+<div class="gbtns"><button class="gbtn primary" id="breakout-start">Start</button><button class="gbtn" id="breakout-reset">Reset ↻</button></div>
+<p class="khint">⌨️ <b>← →</b> or <b>A / D</b> to move paddle · mouse / finger drag works too</p>
+</article>
+
+<article class="gcard" id="game-memory">
+<label>GAME 03 · MEMORY</label><h2>🃏 Memory Match</h2>
+<p class="desc">Flip two cards at a time and find all six matching pairs in as few moves as you can.</p>
+<div class="mem-grid" id="memory-grid"></div>
+<div class="gstatus"><span>Moves <b id="memory-moves">0</b></span><span>Pairs <b id="memory-pairs">0 / 6</b></span><span id="memory-status">Flip a card</span></div>
+<div class="gbtns"><button class="gbtn primary" id="memory-start">New game</button><button class="gbtn" id="memory-reset">Shuffle ↻</button></div>
+<p class="khint">⌨️ <b>Tab</b> or <b>← ↑ ↓ →</b> to move between cards · <b>Enter / Space</b> to flip</p>
+</article>
+
+<article class="gcard" id="game-reaction">
+<label>GAME 04 · REFLEX</label><h2>⚡ Reaction Timer</h2>
+<p class="desc">Wait for the panel to turn green, then tap or click as fast as you possibly can.</p>
+<button class="reaction-stage" id="reaction-stage" data-state="idle"><b id="reaction-message">Tap to begin</b><small id="reaction-sub">Your reflexes, on the clock.</small></button>
+<div class="gstatus"><span>Last <b id="reaction-time">—</b></span><span>Best <b id="reaction-best">—</b></span><span id="reaction-status">Ready</span></div>
+<div class="gbtns"><button class="gbtn primary" id="reaction-start">Start</button><button class="gbtn" id="reaction-reset">Reset ↻</button></div>
+<p class="khint">⌨️ Click the panel once, then <b>Space / Enter</b> to start and react</p>
+</article>
+
+<article class="gcard" id="game-whack">
+<label>GAME 05 · REFLEX</label><h2>🐛 Whack-a-Bug</h2>
+<p class="desc">Bugs keep popping out of the holes. Whack as many as you can in 30 seconds — they speed up!</p>
+<div class="whack-grid" id="whack-grid"></div>
+<div class="gstatus"><span>Score <b id="whack-score">0</b></span><span>Time <b id="whack-time">30s</b></span><span id="whack-status">Press Start</span></div>
+<div class="gbtns"><button class="gbtn primary" id="whack-start">Start</button><button class="gbtn" id="whack-reset">Reset ↻</button></div>
+<p class="khint">⌨️ Number keys <b>1–9</b> whack the matching hole (top-left = 1) · or tap/click</p>
+</article>
+
+<article class="gcard" id="game-typing">
+<label>GAME 06 · SPEED</label><h2>⌨️ Typing Speed</h2>
+<p class="desc">Type the sentence exactly as shown. Your speed (WPM) and accuracy appear when you finish.</p>
+<div class="type-sentence" id="type-sentence" aria-live="polite"></div>
+<input id="type-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Press Start, then type here…" aria-label="Type the sentence here">
+<div class="gstatus"><span>WPM <b id="type-wpm">—</b></span><span>Accuracy <b id="type-acc">—</b></span><span id="type-status">Press Start</span></div>
+<div class="gbtns"><button class="gbtn primary" id="type-start">Start</button><button class="gbtn" id="type-reset">New sentence ↻</button></div>
+<p class="khint">⌨️ Just type — timer starts on your first keystroke</p>
+</article>
+
+</div>
+
+<div class="games-foot"><span>Built with plain JavaScript — no downloads, no sign-in.</span><a href="index.html">← BACK TO PORTFOLIO</a></div>
+</main>
+</body>
+</html>
