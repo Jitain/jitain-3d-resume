@@ -23,7 +23,7 @@ if(hero&&!reducedMotion){
   if(head)head.style.transform="rotate("+(x*5)+"deg) translate("+(x*6)+"px,"+(y*4)+"px)";
   if(bubble)bubble.style.transform="translateZ(70px) translate("+(x*16)+"px,"+(y*10-bob*.5)+"px) rotate("+(x*3)+"deg)";
   const pl=hero.querySelector(".pose-left"),pr=hero.querySelector(".pose-right"),pc=hero.querySelector(".pose-center");
-  if(pl)pl.style.opacity=Math.max(0,-x).toFixed(3); if(pr)pr.style.opacity=Math.max(0,x).toFixed(3); if(pc)pc.style.opacity=(1-Math.abs(x)*.85).toFixed(3);
+  const ax=Math.abs(x); if(pl)pl.style.opacity=(x<-.25?Math.min(1,ax*1.6):0).toFixed(3); if(pr)pr.style.opacity=(x>.25?Math.min(1,ax*1.6):0).toFixed(3); if(pc)pc.style.opacity=(ax<=.25?1:Math.max(0,1-ax*1.6)).toFixed(3);
   if(title)title.style.transform="translate("+(-x*22)+"px,"+(-y*12)+"px)";
   requestAnimationFrame(tick)};
  tick();
@@ -63,5 +63,5 @@ let tx=0,ty=0,x=0,y=0;fig.addEventListener("pointermove",e=>{const r=fig.getBoun
 fig.addEventListener("pointerleave",()=>{tx=0;ty=0});
 const tick=()=>{x+=(tx-x)*.06;y+=(ty-y)*.06;const r=fig.getBoundingClientRect(),p=Math.max(-1,Math.min(1,(innerHeight/2-(r.top+r.height/2))/(innerHeight/2)));
  if(wrap)wrap.style.transform="rotateY("+(x*14+p*8)+"deg) rotateX("+(-y*7+p*4)+"deg) translateY("+(p*-14)+"px)";
- if(dr)dr.style.opacity=Math.max(0,x).toFixed(3); if(dd)dd.style.opacity=Math.max(0,y).toFixed(3); if(dc)dc.style.opacity=(1-Math.max(Math.abs(x),Math.max(0,y))*.85).toFixed(3);
+ if(dr)dr.style.opacity=Math.max(0,x).toFixed(3); if(dd)dd.style.opacity=Math.max(0,y).toFixed(3); if(dc)dc.style.opacity=(1-Math.max(Math.max(0,x),Math.max(0,y))*.95).toFixed(3);
  requestAnimationFrame(tick)};tick();})();
