@@ -12,9 +12,9 @@ const rim=new T.PointLight(0x70fff1,95,38);rim.position.set(-4,3,5);scene.add(ri
 const fill=new T.PointLight(0x7899ff,85,40);fill.position.set(5,-4,5);scene.add(fill);
 const topLight=new T.PointLight(0xffffff,65,32);topLight.position.set(0,7,3);scene.add(topLight);
 const root=new T.Group();scene.add(root);const spheres=[],raycaster=new T.Raycaster(),pointer=new T.Vector2(9,9);let targetX=0,targetY=0,down=false,prevX=0,prevY=0,hovered=null;
-const palette=[0x45bfc0,0x5e83dc,0x9679db,0xc08c68,0x4e9a9b,0x3f8fd2,0xd25f5f,0x6db56d,0xd2a53f,0x8a6dd2];
-const labels=["JAVA 17","SPRING","KAFKA","AZURE","K8S","DOCKER","REDIS","REST API","CI/CD","SQL"];
-const positions=[[-4.2,1.15,0],[-2.1,1.3,.3],[0,1.15,-.3],[2.1,1.3,.25],[4.2,1.15,-.15],[-4.2,-1.25,.2],[-2.1,-1.4,-.2],[0,-1.25,.3],[2.1,-1.4,-.15],[4.2,-1.25,.15]];
+const palette=[0x45bfc0,0x5e83dc,0x9679db,0xc08c68,0x4e9a9b,0x3f8fd2,0xd25f5f,0x6db56d,0xd2a53f,0x8a6dd2,0x4fb286,0xd2793f,0x5f7fd2,0xb25fd2,0x7fb23f];
+const labels=["JAVA 17","SPRING","KAFKA","AZURE","K8S","DOCKER","REDIS","REST API","CI/CD","SQL","MICRO","HIBERNATE","PYTHON","MONGODB","JUNIT"];
+const positions=[[-4.2,1.15,0],[-2.1,1.3,.3],[0,1.15,-.3],[2.1,1.3,.25],[4.2,1.15,-.15],[-4.2,-1.25,.2],[-2.1,-1.4,-.2],[0,-1.25,.3],[2.1,-1.4,-.15],[4.2,-1.25,.15],[-4.2,0,-.4],[-2.1,.05,.5],[0,-.05,-.5],[2.1,.05,.45],[4.2,0,-.35]];
 function labelTexture(text){
  const c=document.createElement("canvas");c.width=512;c.height=192;const x=c.getContext("2d");
  x.clearRect(0,0,512,192);x.fillStyle="#ffffff";x.font="800 88px Manrope,Arial,sans-serif";x.textAlign="center";x.textBaseline="middle";x.shadowColor="#70fff1";x.shadowBlur=30;x.fillText(text,256,96);x.lineWidth=3;x.strokeStyle="rgba(0,0,0,.8)";x.strokeText(text,256,96);
@@ -22,7 +22,7 @@ function labelTexture(text){
 }
 labels.forEach((label,i)=>{
  const group=new T.Group();group.position.set(...positions[i]);root.add(group);
- const radius=.68,mat=new T.MeshPhysicalMaterial({color:palette[i],metalness:.22,roughness:.24,clearcoat:1,clearcoatRoughness:.08,emissive:palette[i],emissiveIntensity:.72});
+ const radius=.56,mat=new T.MeshPhysicalMaterial({color:palette[i],metalness:.22,roughness:.24,clearcoat:1,clearcoatRoughness:.08,emissive:palette[i],emissiveIntensity:.72});
  const ball=new T.Mesh(new T.SphereGeometry(radius,48,36),mat);group.add(ball);
  const sprite=new T.Sprite(new T.SpriteMaterial({map:labelTexture(label),transparent:true,depthTest:false}));sprite.scale.set(2.05,.77,1);sprite.position.z=radius*.91;group.add(sprite);
  const halo=new T.Mesh(new T.TorusGeometry(radius*1.17,.012,8,100),new T.MeshBasicMaterial({color:palette[i],transparent:true,opacity:.95}));halo.rotation.x=1.12;group.add(halo);
