@@ -64,3 +64,14 @@ const tick=()=>{x+=(tx-x)*.06;y+=(ty-y)*.06;const r=fig.getBoundingClientRect(),
  if(wrap)wrap.style.transform="rotateY("+(x*14+p*8)+"deg) rotateX("+(-y*7+p*4)+"deg) translateY("+(p*-14)+"px)";
  if(dr)dr.style.opacity=x>.35?1:0; if(dd)dd.style.opacity=(x<=.35&&y>.35)?1:0; if(dc)dc.style.opacity=(x<=.35&&y<=.35)?1:0;
  requestAnimationFrame(tick)};tick();})();
+
+if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ const tl=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"+=130%",scrub:1,pin:true,anticipatePin:1}});
+ tl.to(".hero-title,.hero-kicker,.hero-bottom,.scroll-cue",{opacity:0,y:-40,duration:.35},0)
+   .to(".hero-person",{y:"6vh",scale:1.12,duration:.5,ease:"power2.inOut"},0)
+   .to(".pose-center,.pose-left,.pose-right,.hero-bubble",{opacity:0,duration:.18},.32)
+   .to(".pose-desk",{opacity:1,duration:.22},.42)
+   .to(".monitor-flash",{opacity:1,duration:.07,yoyo:true,repeat:3},.62)
+   .to(".hero-person",{y:"10vh",scale:1.22,duration:.3},.65)
+   .to(".monitor-flash",{opacity:0,duration:.12},.9);
+}

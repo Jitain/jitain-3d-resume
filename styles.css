@@ -57,3 +57,6 @@
 .hero-person{top:17%}
 .hero-avatar-wrap{width:min(260px,54vw,calc(48svh*364/785))}
 @media(max-width:700px){.hero-person{top:18%}.hero-avatar-wrap{width:min(220px,52vw,calc(44svh*364/785))}}
+
+.hero-person img.pose-desk{opacity:0;object-fit:contain}
+.monitor-flash{position:absolute;left:8%;right:8%;top:38%;height:34%;background:radial-gradient(ellipse,rgba(160,240,255,.95),rgba(80,180,255,.35) 55%,transparent 75%);opacity:0;pointer-events:none;filter:blur(8px);z-index:3}
