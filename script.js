@@ -17,11 +17,13 @@ if(hero&&!reducedMotion){
  addEventListener("pointermove",e=>set(e.clientX,e.clientY),{passive:true});
  addEventListener("touchmove",e=>{if(e.touches[0])set(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
  addEventListener("deviceorientation",e=>{if(e.gamma!=null){tx=Math.max(-1,Math.min(1,e.gamma/28));ty=Math.max(-1,Math.min(1,(e.beta-45)/28))}},{passive:true});
- const tick=()=>{x+=(tx-x)*.07;y+=(ty-y)*.07;const bob=Math.sin(performance.now()*.0016)*8;
+ const tick=()=>{x+=(tx-x)*.07;y+=(ty-y)*.07;const bob=Math.sin(performance.now()*.0016)*3;
   hero.style.transform="translate3d(calc(-50% + "+(x*24)+"px),"+(y*14+bob)+"px,0)";
   if(wrap)wrap.style.transform="rotateY("+(x*17)+"deg) rotateX("+(-y*10)+"deg)";
   if(head)head.style.transform="rotate("+(x*5)+"deg) translate("+(x*6)+"px,"+(y*4)+"px)";
   if(bubble)bubble.style.transform="translateZ(70px) translate("+(x*16)+"px,"+(y*10-bob*.5)+"px) rotate("+(x*3)+"deg)";
+  const pl=hero.querySelector(".pose-left"),pr=hero.querySelector(".pose-right"),pc=hero.querySelector(".pose-center");
+  if(pl)pl.style.opacity=Math.max(0,-x).toFixed(3); if(pr)pr.style.opacity=Math.max(0,x).toFixed(3); if(pc)pc.style.opacity=(1-Math.abs(x)*.85).toFixed(3);
   if(title)title.style.transform="translate("+(-x*22)+"px,"+(-y*12)+"px)";
   requestAnimationFrame(tick)};
  tick();
@@ -56,3 +58,10 @@ function reactionReset(){clearTimeout(timeout);state="idle";stage.dataset.state=
 stage.addEventListener("click",()=>{if(state==="idle"){state="waiting";stage.dataset.state=state;$("#reaction-message").textContent="Wait for green…";$("#reaction-sub").textContent="Don't click too early.";timeout=setTimeout(()=>{state="go";startAt=performance.now();stage.dataset.state=state;$("#reaction-message").textContent="CLICK!";$("#reaction-sub").textContent="Now!";},1000+Math.random()*2600)}else if(state==="waiting"){clearTimeout(timeout);state="early";stage.dataset.state=state;$("#reaction-message").textContent="Too soon!";$("#reaction-sub").textContent="Click to try again."}else if(state==="go"){const ms=Math.round(performance.now()-startAt);state="done";stage.dataset.state="idle";$("#reaction-message").textContent=ms+" ms";$("#reaction-sub").textContent="Click to play again.";$("#reaction-time").textContent=ms+" ms";if(best===null||ms<best){best=ms;$("#reaction-best").textContent=ms+" ms"}}else reactionReset()});$("#reaction-reset").addEventListener("click",reactionReset);
 if(window.gsap&&window.ScrollTrigger&&!reduced){gsap.registerPlugin(ScrollTrigger);gsap.utils.toArray(".kicker,.intro,.timeline article,.skill-grid article,.game,.contact").forEach(el=>gsap.fromTo(el,{y:22,opacity:0},{y:0,opacity:1,duration:.7,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 90%",once:true}}))}
 })();
+(()=>{const fig=document.querySelector(".desk-visual");if(!fig)return;const wrap=fig.querySelector(".desk-wrap"),dc=fig.querySelector(".desk-center"),dd=fig.querySelector(".desk-down"),dr=fig.querySelector(".desk-right");
+let tx=0,ty=0,x=0,y=0;fig.addEventListener("pointermove",e=>{const r=fig.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2},{passive:true});
+fig.addEventListener("pointerleave",()=>{tx=0;ty=0});
+const tick=()=>{x+=(tx-x)*.06;y+=(ty-y)*.06;const r=fig.getBoundingClientRect(),p=Math.max(-1,Math.min(1,(innerHeight/2-(r.top+r.height/2))/(innerHeight/2)));
+ if(wrap)wrap.style.transform="rotateY("+(x*14+p*8)+"deg) rotateX("+(-y*7+p*4)+"deg) translateY("+(p*-14)+"px)";
+ if(dr)dr.style.opacity=Math.max(0,x).toFixed(3); if(dd)dd.style.opacity=Math.max(0,y).toFixed(3); if(dc)dc.style.opacity=(1-Math.max(Math.abs(x),Math.max(0,y))*.85).toFixed(3);
+ requestAnimationFrame(tick)};tick();})();
