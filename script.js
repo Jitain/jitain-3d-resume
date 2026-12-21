@@ -70,8 +70,8 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion: redu
  const tl=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"+=160%",scrub:.6,pin:true,anticipatePin:1,
   onUpdate:self=>{if(vid&&vid.duration)vid.currentTime=self.progress*vid.duration;}}});
  tl.to(".hero-title,.hero-kicker,.hero-bottom,.scroll-cue,.hero-bubble",{opacity:0,y:-40,duration:.18},0)
-   .to(".hero-person",{opacity:0,scale:.94,duration:.16},.02)
-   .to(".hero-video",{opacity:1,duration:.16},.04)
+   .to(".hero-person",{opacity:0,scale:1.06,duration:.22},.06)
+   .fromTo(".hero-video",{opacity:0,scale:.58,y:"4vh"},{opacity:1,scale:1,y:0,duration:.3,ease:"power2.out"},.02)
    .to(".video-caption",{opacity:1,y:-16,duration:.2},.38)
    .to({},{duration:.42})
    .to(".hero-video,.video-caption",{opacity:0,duration:.14},.9);
