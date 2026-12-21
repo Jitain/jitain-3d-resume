@@ -20,3 +20,7 @@
 .desk-visual img{position:relative;z-index:2;mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important;opacity:1!important}
 .hero-person img{mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important;opacity:1!important}
 @media(min-width:701px){.hero-avatar-wrap{width:min(380px,34vw)}}
+
+.hero-avatar-wrap{width:min(320px,66vw,calc(62svh*364/785));height:auto;aspect-ratio:364/785}
+.hero-person img.hero-avatar{object-position:center center}
+@media(max-width:700px){.hero-avatar-wrap{width:min(290px,64vw,calc(56svh*364/785))}}
