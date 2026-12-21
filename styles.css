@@ -24,3 +24,9 @@
 .hero-avatar-wrap{width:min(320px,66vw,calc(62svh*364/785));height:auto;aspect-ratio:364/785}
 .hero-person img.hero-avatar{object-position:center center}
 @media(max-width:700px){.hero-avatar-wrap{width:min(290px,64vw,calc(56svh*364/785))}}
+
+@media(max-width:650px){
+  .what-section{background:none!important}
+  .desk-visual{background:#000!important}
+  .desk-visual::before{display:none!important}
+}
