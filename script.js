@@ -11,11 +11,19 @@ const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const stars=$(".hero-stars");
 if(stars&&!reducedMotion){for(let i=0;i<44;i++){const p=document.createElement("i");p.className="particle";p.style.left=(Math.random()*100)+"%";p.style.top=(Math.random()*100)+"%";p.style.setProperty("--dur",(5+Math.random()*8)+"s");p.style.setProperty("--dx",(-24+Math.random()*48)+"px");p.style.setProperty("--dy",(-38+Math.random()*76)+"px");stars.appendChild(p)}}
 if(hero&&!reducedMotion){
- let tx=0,ty=0,x=0,y=0,raf=0;
- const move=e=>{const r=hero.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2};
- const leave=()=>{tx=ty=0};
- addEventListener("pointermove",move,{passive:true});addEventListener("blur",leave);
- const tick=()=>{x+=(tx-x)*.055;y+=(ty-y)*.055;const bob=Math.sin(performance.now()*.0008)*7;hero.style.transform="translate3d(calc(-50% + "+(x*18)+"px),"+(y*13+bob)+"px,0) rotateY("+(x*8)+"deg) rotateX("+(-y*5)+"deg)";raf=requestAnimationFrame(tick)};
+ const wrap=hero.querySelector(".hero-avatar-wrap"),head=hero.querySelector(".hero-head"),bubble=hero.querySelector(".hero-bubble"),title=document.querySelector(".hero-title");
+ let tx=0,ty=0,x=0,y=0;
+ const set=(cx,cy)=>{tx=Math.max(-1,Math.min(1,(cx/innerWidth-.5)*2));ty=Math.max(-1,Math.min(1,(cy/innerHeight-.5)*2))};
+ addEventListener("pointermove",e=>set(e.clientX,e.clientY),{passive:true});
+ addEventListener("touchmove",e=>{if(e.touches[0])set(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+ addEventListener("deviceorientation",e=>{if(e.gamma!=null){tx=Math.max(-1,Math.min(1,e.gamma/28));ty=Math.max(-1,Math.min(1,(e.beta-45)/28))}},{passive:true});
+ const tick=()=>{x+=(tx-x)*.07;y+=(ty-y)*.07;const bob=Math.sin(performance.now()*.0016)*8;
+  hero.style.transform="translate3d(calc(-50% + "+(x*34)+"px),"+(y*20+bob)+"px,0)";
+  if(wrap)wrap.style.transform="rotateY("+(x*17)+"deg) rotateX("+(-y*10)+"deg)";
+  if(head)head.style.transform="rotate("+(x*7)+"deg) translate("+(x*10)+"px,"+(y*6)+"px)";
+  if(bubble)bubble.style.transform="translateZ(70px) translate("+(x*16)+"px,"+(y*10-bob*.5)+"px) rotate("+(x*3)+"deg)";
+  if(title)title.style.transform="translate(calc(-50% + "+(-x*22)+"px),calc(-50% + "+(-y*12)+"px))";
+  requestAnimationFrame(tick)};
  tick();
 }
 if(window.gsap&&window.ScrollTrigger&&!reducedMotion){
@@ -26,7 +34,7 @@ if(window.gsap&&window.ScrollTrigger&&!reducedMotion){
  });
  gsap.fromTo(".timeline-track span",{scaleY:0},{scaleY:1,ease:"none",scrollTrigger:{trigger:".timeline",start:"top 75%",end:"bottom 65%",scrub:true}});
  gsap.fromTo(".timeline-item",{opacity:0,x:35},{opacity:1,x:0,stagger:.18,duration:.7,ease:"power2.out",scrollTrigger:{trigger:".timeline",start:"top 78%",once:true}});
- gsap.to(".desk-visual img",{y:-24,ease:"none",scrollTrigger:{trigger:".what-section",start:"top bottom",end:"bottom top",scrub:true}});
+ gsap.fromTo(".desk-visual img",{y:34,rotate:-2,scale:.96},{y:-24,rotate:1.5,scale:1.02,ease:"none",scrollTrigger:{trigger:".what-section",start:"top bottom",end:"bottom top",scrub:true}});
  gsap.to(".hero-person img",{scale:.84,y:70,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
 }
 const canvas=$("#snake-canvas"),ctx=canvas.getContext("2d"),cols=20,rows=13,cell=16;let snake,food,dir,queued,score,timer,running=false;const overlay=$("#snake-overlay"),scoreNode=$("#snake-score");

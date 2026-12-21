@@ -2,3 +2,14 @@
 /* Blend the supplied black-canvas character artwork into a true black stage. */
 .hero,.desk-visual{background-color:#000!important}
 .hero-person img,.desk-visual img{background:transparent;mix-blend-mode:screen}
+
+/* transparent avatar + cursor interaction fix */
+.hero{perspective:1100px}
+.hero-person{width:min(46vw,520px);height:72%;top:7%}
+.hero-avatar-wrap{position:relative;height:100%;aspect-ratio:364/785;transform-style:preserve-3d;will-change:transform}
+.hero-person img.hero-avatar{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;mask-image:none;-webkit-mask-image:none;filter:drop-shadow(0 30px 50px rgba(0,0,0,.65))}
+.hero-person img.hero-head{position:absolute;left:18%;top:0;width:82%;height:auto;object-fit:contain;mix-blend-mode:normal;mask-image:none;-webkit-mask-image:none;transform-origin:50% 92%;will-change:transform;pointer-events:none}
+.hero-bubble{position:absolute;left:78%;top:12%;white-space:nowrap;background:#fff;color:#111;padding:10px 16px;border-radius:18px 18px 18px 4px;font-weight:700;font-size:15px;box-shadow:0 14px 40px rgba(0,0,0,.45);transform:translateZ(70px)}
+.desk-visual{background:radial-gradient(ellipse at 50% 54%,rgba(68,178,180,.14),transparent 67%)}
+.desk-visual img{mix-blend-mode:normal;mask-image:none;-webkit-mask-image:none;filter:drop-shadow(0 24px 44px rgba(0,0,0,.6))}
+@media(max-width:700px){.hero-person{width:78vw;height:60%;top:11%;transform:translateX(-50%)}.hero-bubble{left:64%;font-size:12px;padding:7px 11px}}
