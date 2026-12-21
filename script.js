@@ -5,6 +5,30 @@ $("#year").textContent=new Date().getFullYear();
 const menu=$(".menu-toggle"),nav=$("#nav");menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));nav.classList.toggle("open",open)});$$("a",nav).forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}));
 const progress=$("#progress"),update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%"};addEventListener("scroll",update,{passive:true});update();
 const reveals=$$(".reveal");if("IntersectionObserver"in window&&!reduced){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}}),{threshold:.12});reveals.forEach(e=>io.observe(e))}else reveals.forEach(e=>e.classList.add("is-visible"));
+
+const hero=$("#hero-person");
+const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const stars=$(".hero-stars");
+if(stars&&!reducedMotion){for(let i=0;i<44;i++){const p=document.createElement("i");p.className="particle";p.style.left=(Math.random()*100)+"%";p.style.top=(Math.random()*100)+"%";p.style.setProperty("--dur",(5+Math.random()*8)+"s");p.style.setProperty("--dx",(-24+Math.random()*48)+"px");p.style.setProperty("--dy",(-38+Math.random()*76)+"px");stars.appendChild(p)}}
+if(hero&&!reducedMotion){
+ let tx=0,ty=0,x=0,y=0,raf=0;
+ const move=e=>{const r=hero.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2};
+ const leave=()=>{tx=ty=0};
+ addEventListener("pointermove",move,{passive:true});addEventListener("blur",leave);
+ const tick=()=>{x+=(tx-x)*.055;y+=(ty-y)*.055;const bob=Math.sin(performance.now()*.0008)*7;hero.style.transform="translate3d(calc(-50% + "+(x*18)+"px),"+(y*13+bob)+"px,0) rotateY("+(x*8)+"deg) rotateX("+(-y*5)+"deg)";raf=requestAnimationFrame(tick)};
+ tick();
+}
+if(window.gsap&&window.ScrollTrigger&&!reducedMotion){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.utils.toArray("main section").forEach((section,i)=>{
+  if(section.classList.contains("hero"))return;
+  gsap.fromTo(section,{opacity:0,y:42,scale:.985},{opacity:1,y:0,scale:1,duration:.85,ease:"power3.out",scrollTrigger:{trigger:section,start:"top 86%",once:true}});
+ });
+ gsap.fromTo(".timeline-track span",{scaleY:0},{scaleY:1,ease:"none",scrollTrigger:{trigger:".timeline",start:"top 75%",end:"bottom 65%",scrub:true}});
+ gsap.fromTo(".timeline-item",{opacity:0,x:35},{opacity:1,x:0,stagger:.18,duration:.7,ease:"power2.out",scrollTrigger:{trigger:".timeline",start:"top 78%",once:true}});
+ gsap.to(".desk-visual img",{y:-24,ease:"none",scrollTrigger:{trigger:".what-section",start:"top bottom",end:"bottom top",scrub:true}});
+ gsap.to(".hero-person",{scale:.84,y:70,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+}
 const canvas=$("#snake-canvas"),ctx=canvas.getContext("2d"),cols=20,rows=13,cell=16;let snake,food,dir,queued,score,timer,running=false;const overlay=$("#snake-overlay"),scoreNode=$("#snake-score");
 function foodAt(){do{food={x:Math.floor(Math.random()*cols),y:Math.floor(Math.random()*rows)}}while(snake.some(p=>p.x===food.x&&p.y===food.y))}
 function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#09111a";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.strokeStyle="rgba(111,145,177,.08)";for(let x=0;x<=cols;x++){ctx.beginPath();ctx.moveTo(x*cell,0);ctx.lineTo(x*cell,rows*cell);ctx.stroke()}for(let y=0;y<=rows;y++){ctx.beginPath();ctx.moveTo(0,y*cell);ctx.lineTo(cols*cell,y*cell);ctx.stroke()}ctx.fillStyle="#ffbd78";ctx.beginPath();ctx.arc(food.x*cell+8,food.y*cell+8,5,0,Math.PI*2);ctx.fill();snake.forEach((p,i)=>{ctx.fillStyle=i?"#3d9e9b":"#8af0df";ctx.beginPath();ctx.roundRect(p.x*cell+1,p.y*cell+1,14,14,4);ctx.fill()})}
