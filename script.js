@@ -22,7 +22,7 @@ if(hero&&!reducedMotion){
   if(wrap)wrap.style.transform="rotateY("+(x*17)+"deg) rotateX("+(-y*10)+"deg)";
   if(head)head.style.transform="rotate("+(x*7)+"deg) translate("+(x*10)+"px,"+(y*6)+"px)";
   if(bubble)bubble.style.transform="translateZ(70px) translate("+(x*16)+"px,"+(y*10-bob*.5)+"px) rotate("+(x*3)+"deg)";
-  if(title)title.style.transform="translate(calc(-50% + "+(-x*22)+"px),calc(-50% + "+(-y*12)+"px))";
+  if(title)title.style.transform="translate("+(-x*22)+"px,"+(-y*12)+"px)";
   requestAnimationFrame(tick)};
  tick();
 }
