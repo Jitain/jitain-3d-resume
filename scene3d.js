@@ -14,7 +14,7 @@ const topLight=new T.PointLight(0xffffff,65,32);topLight.position.set(0,7,3);sce
 const root=new T.Group();scene.add(root);const spheres=[],raycaster=new T.Raycaster(),pointer=new T.Vector2(9,9);let targetX=0,targetY=0,down=false,prevX=0,prevY=0,hovered=null;
 const palette=[0x45bfc0,0x5e83dc,0x9679db,0xc08c68,0x4e9a9b,0x3f8fd2,0xd25f5f,0x6db56d,0xd2a53f,0x8a6dd2,0x4fb286,0xd2793f,0x5f7fd2,0xb25fd2,0x7fb23f];
 const labels=["JAVA 17","SPRING","KAFKA","AZURE","K8S","DOCKER","REDIS","REST API","CI/CD","SQL","MICRO","HIBERNATE","PYTHON","MONGODB","JUNIT"];
-const positions=[(-1.76, -1.33, 0.1), (-4.28, 0.14, -0.47), (-4.3, -1.56, -0.35), (3.27, -1.43, -0.75), (1.27, 1.7, -0.05), (-1.03, 1.81, -1.11), (-1.92, 1.2, -0.84), (0.82, 0.53, -0.46), (0.48, -1.66, -1.08), (-2.94, 0.69, -0.34), (-0.47, -0.76, 0.39), (1.99, -0.97, -0.05), (4.8, -1.45, -0.36), (4.45, -0.1, 0.13), (3.19, 1.38, -0.64)];
+const positions=[[-1.76, -1.33, 0.1], [-4.28,0.14,-0.47], [-4.3,-1.56,-0.35], [3.27,-1.43,-0.75], [1.27,1.7,-0.05], [-1.03,1.81,-1.11], [-1.92,1.2,-0.84], [0.82,0.53,-0.46], [0.48,-1.66,-1.08], [-2.94,0.69,-0.34], [-0.47,-0.76,0.39], [1.99,-0.97,-0.05], [4.8,-1.45,-0.36], [4.45,-0.1,0.13], [3.19,1.38,-0.64]];
 function labelTexture(text){
  const c=document.createElement("canvas");c.width=512;c.height=192;const x=c.getContext("2d");
  x.clearRect(0,0,512,192);x.fillStyle="#ffffff";x.font="800 88px Manrope,Arial,sans-serif";x.textAlign="center";x.textBaseline="middle";x.shadowColor="#70fff1";x.shadowBlur=30;x.fillText(text,256,96);x.lineWidth=3;x.strokeStyle="rgba(0,0,0,.8)";x.strokeText(text,256,96);

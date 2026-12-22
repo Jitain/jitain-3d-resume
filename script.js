@@ -74,5 +74,7 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion: redu
    .fromTo(".hero-video",{opacity:0,scale:.58,xPercent:-50,yPercent:-46},{opacity:1,scale:1,xPercent:-50,yPercent:-50,duration:.3,ease:"power2.out"},.02)
    .to(".video-caption",{opacity:1,y:-16,duration:.2},.38)
    .to({},{duration:.42})
-   .to(".hero-video,.video-caption",{opacity:0,duration:.14},.9);
+   .to(".hero-video,.video-caption",{opacity:0,duration:.12},.86)
+   .fromTo(".hero-after",{opacity:0,y:36,visibility:"hidden"},{opacity:1,y:0,visibility:"visible",duration:.16,ease:"power2.out",onStart:()=>{const a=document.querySelector(".hero-after");if(a){a.style.pointerEvents="auto";a.removeAttribute("aria-hidden")}},onReverseComplete:()=>{const a=document.querySelector(".hero-after");if(a){a.style.pointerEvents="none";a.setAttribute("aria-hidden","true")}}},.92)
+   .to({},{duration:.18});
 }
