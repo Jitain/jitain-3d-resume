@@ -81,3 +81,5 @@
 .hero-after-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px;margin-bottom:30px}
 .hero-after-chips span{border:1px solid var(--line);border-radius:30px;padding:7px 13px;font-size:11px;color:#cfe0ee;background:rgba(16,19,27,.65)}
 .hero-after-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+#snake-canvas{outline:none}#snake-canvas:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}

@@ -56,10 +56,10 @@ const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math
   function setDir(x, y) { if (timer && queue.length < 3) queue.push({ x, y }); }
   const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   document.querySelectorAll("[data-sdir]").forEach((b) =>
-    b.addEventListener("click", () => { const d = dirs[b.dataset.sdir]; setDir(d[0], d[1]); }));
+    b.addEventListener("click", () => { const d = dirs[b.dataset.sdir]; setDir(d[0], d[1]); cv.focus({ preventScroll: true }); }));
   document.addEventListener("keydown", (e) => {
     const map = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right" };
-    const d = map[e.key];
+    const d = map[e.key.length === 1 ? e.key.toLowerCase() : e.key];
     if (d && timer && document.activeElement.tagName !== "INPUT") { e.preventDefault(); setDir(dirs[d][0], dirs[d][1]); }
   });
   let tx = 0, ty = 0;
@@ -75,7 +75,7 @@ const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math
     if (timer) { clearInterval(timer); timer = null; $("snake-status").textContent = "Paused"; $("snake-start").textContent = "Resume"; return; }
     if ($("snake-status").textContent.startsWith("Game over")) reset();
     timer = setInterval(step, Math.max(70, 150 - score / 2));
-    $("snake-status").textContent = "Playing…"; $("snake-start").textContent = "Pause";
+    $("snake-status").textContent = "Playing…"; $("snake-start").textContent = "Pause"; cv.focus({ preventScroll: true });
   });
   $("snake-reset").addEventListener("click", reset);
   reset();
@@ -155,7 +155,7 @@ const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math
   $("breakout-start").addEventListener("click", () => {
     if (running) { running = false; cancelAnimationFrame(raf); $("breakout-status").textContent = "Paused"; $("breakout-start").textContent = "Resume"; return; }
     if (lives <= 0 || bricks.every((b) => !b.alive)) reset();
-    running = true; $("breakout-status").textContent = "Playing…"; $("breakout-start").textContent = "Pause";
+    running = true; $("breakout-status").textContent = "Playing…"; $("breakout-start").textContent = "Pause"; cv.focus({ preventScroll: true });
     raf = requestAnimationFrame(frame);
   });
   $("breakout-reset").addEventListener("click", reset);

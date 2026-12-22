@@ -6,7 +6,7 @@
 <title>Games — Jitain Arora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=33">
+<link rel="stylesheet" href="styles.css?v=35">
 <style>
 body{background:radial-gradient(ellipse at 50% 0%,rgba(35,100,125,.22),transparent 55%),#000}
 .games-page{max-width:var(--max);margin:auto;padding:120px 30px 80px}
@@ -55,7 +55,7 @@ canvas.board{display:block;width:100%;height:auto;background:#09111a;border:1px 
 .hole::after{content:attr(data-key);position:absolute;top:6px;left:9px;font:10px var(--mono);color:#66758a}
 @media(max-width:820px){.games-grid{grid-template-columns:1fr}.games-page{padding:104px 18px 60px}.gcard{padding:20px}}
 </style>
-<script src="games.js?v=33" defer></script>
+<script src="games.js?v=35" defer></script>
 </head>
 <body>
 <header class="site-header"><a class="brand" href="index.html"><b>JA</b><span>JITAIN ARORA<small>PRODUCT · TECHNOLOGY</small></span></a><nav aria-label="Games navigation"><a href="index.html">← Back to portfolio</a></nav></header>
@@ -71,7 +71,7 @@ canvas.board{display:block;width:100%;height:auto;background:#09111a;border:1px 
 <article class="gcard" id="game-snake">
 <label>GAME 01 · ARCADE</label><h2>🐍 Snake</h2>
 <p class="desc">Eat the mint dots, grow longer, don't bite yourself. Arrow keys / WASD, swipe, or the buttons.</p>
-<canvas class="board" id="snake-canvas" width="400" height="400" aria-label="Snake game board"></canvas>
+<canvas class="board" id="snake-canvas" tabindex="0" width="400" height="400" aria-label="Snake game board"></canvas>
 <div class="dpad" aria-label="Snake direction buttons">
 <button class="up" data-sdir="up" aria-label="Up">↑</button>
 <button class="left" data-sdir="left" aria-label="Left">←</button>
@@ -86,7 +86,7 @@ canvas.board{display:block;width:100%;height:auto;background:#09111a;border:1px 
 <article class="gcard" id="game-breakout">
 <label>GAME 02 · ARCADE</label><h2>🧱 Breakout</h2>
 <p class="desc">Move the paddle with your mouse or finger and smash every brick. You have 3 lives.</p>
-<canvas class="board" id="breakout-canvas" width="480" height="360" aria-label="Breakout game board"></canvas>
+<canvas class="board" id="breakout-canvas" tabindex="0" width="480" height="360" aria-label="Breakout game board"></canvas>
 <div class="gstatus"><span>Score <b id="breakout-score">0</b></span><span>Lives <b id="breakout-lives">3</b></span><span id="breakout-status">Press Start</span></div>
 <div class="gbtns"><button class="gbtn primary" id="breakout-start">Start</button><button class="gbtn" id="breakout-reset">Reset ↻</button></div>
 <p class="khint">⌨️ <b>← →</b> or <b>A / D</b> to move paddle · mouse / finger drag works too</p>
