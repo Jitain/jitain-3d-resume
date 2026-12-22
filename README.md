@@ -42,7 +42,7 @@ This project uses **static root-level HTML/CSS/JavaScript with CDN builds** of T
 3. Select branch **main** and folder **/(root)**, then Save.
 4. Wait for GitHub Pages to finish deploying.
 
-Expected site URL: https://jitain.github.io/jitain-3d-resume/
+Expected site URL: https://jitain.github.io/portfolio/
 
 The Three.js canvas requires WebGL; Three.js, GSAP and ScrollTrigger are loaded from cdnjs, so the 3D scenes and scroll animations require a network connection. The profile text and mini-games remain ordinary browser HTML/CSS/JavaScript.
 
