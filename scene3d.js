@@ -46,7 +46,7 @@ let raf=0,active=true;
 function animate(time){camera.position.z+=(camZ-camera.position.z)*.08;
  if(!active)return;const t=time*.001;
  if(!reduced){root.rotation.y+=(targetY-root.rotation.y)*.045;root.rotation.x+=(targetX-root.rotation.x)*.045;root.position.y=Math.sin(t*.55)*.08;
- spheres.forEach((s,i)=>{s.group.position.y=s.base[1]+Math.sin(t*.8+s.phase)*.22;s.group.rotation.y+=.004;s.group.rotation.x=Math.sin(t*.65+s.phase)*.08;s.halo.rotation.z+=.003});
+ spheres.forEach((s,i)=>{s.group.position.y=s.base[1]+Math.sin(t*.8+s.phase)*.22;s.group.rotation.x=Math.sin(t*.65+s.phase)*.08;s.halo.rotation.z+=.003});
  raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(spheres.map(s=>s.ball));const next=hits.length?spheres.find(s=>s.ball===hits[0].object):null;if(hovered!==next){if(hovered){hovered.mat.emissiveIntensity=.72;hovered.group.scale.setScalar(1)}hovered=next;if(hovered){hovered.mat.emissiveIntensity=1.45;hovered.group.scale.setScalar(1.35)}}
  }renderer.render(scene,camera);raf=requestAnimationFrame(animate)
 }
