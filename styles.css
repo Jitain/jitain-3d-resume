@@ -83,3 +83,37 @@
 .hero-after-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 
 #snake-canvas{outline:none}#snake-canvas:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+
+/* Work section — product experience and engineering context */
+.work-heading{max-width:760px;padding-top:58px}
+.work-heading h2{font-size:clamp(42px,5vw,68px);line-height:1.08;letter-spacing:-.065em;margin:16px 0}
+.work-intro{max-width:620px;color:#c2ccd8;font-size:17px;line-height:1.75;margin:20px 0 0}
+.work-grid{display:grid;grid-template-columns:1.2fr 1fr  .8fr;gap:14px;margin-top:42px;align-items:stretch}
+.work-card{min-width:0;padding:25px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(19,25,36,.96),rgba(10,13,19,.96));display:flex;flex-direction:column}
+.work-current{border-color:rgba(108,229,220,.3);background:linear-gradient(145deg,rgba(20,39,46,.9),rgba(10,13,19,.98))}
+.work-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.work-index{font:12px var(--mono);color:var(--mint)}
+.work-tag{font:8px var(--mono);letter-spacing:.14em;color:#8493a6;border:1px solid var(--line);border-radius:30px;padding:6px 9px}
+.work-card h3{font-size:clamp(21px,2vw,27px);line-height:1.2;letter-spacing:-.04em;margin:8px 0 13px}
+.work-card>p:not(.eyebrow){font-size:13px;color:var(--muted);line-height:1.75;margin:8px 0}
+.work-card .work-lead{font-size:15px!important;color:#e5edf5!important;line-height:1.65!important}
+.work-card-foot{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:24px}
+.work-card-foot span,.work-stack span{font:8px var(--mono);letter-spacing:.04em;color:#c2d7dc;border:1px solid rgba(108,229,220,.18);border-radius:30px;padding:6px 9px}
+.work-stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:22px}
+.work-earlier{justify-content:flex-start}
+.work-earlier .work-lead{color:var(--mint)!important;font:12px var(--mono)!important}
+.work-section .work-link{margin-top:18px;transition:border-color .2s ease,transform .2s ease}
+.work-section .work-link:hover{border-color:rgba(108,229,220,.5);transform:translateY(-2px)}
+@media(max-width:900px){.work-grid{grid-template-columns:1fr 1fr}.work-current{grid-column:1/-1}}
+@media(max-width:650px){
+  .work-heading{padding-top:38px}
+  .work-intro{font-size:15px}
+  .work-grid{grid-template-columns:1fr;gap:11px;margin-top:28px}
+  .work-current{grid-column:auto}
+  .work-card{padding:21px}
+  .work-card-top{margin-bottom:20px}
+  .work-card h3{font-size:23px}
+  .work-card>p:not(.eyebrow){overflow-wrap:anywhere}
+  .work-section .work-link{padding:18px;gap:13px}
+  .work-link strong{font-size:15px}
+}
