@@ -40,7 +40,7 @@ canvas.board{display:block;width:100%;height:auto;background:#09111a;border:1px 
 .whack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .hole{aspect-ratio:1.25;border:1px solid #33465a;border-radius:10px;background:radial-gradient(ellipse at 50% 78%,#05080d 34%,#172535 36%);font-size:38px;display:grid;place-items:center}
 .hole.bug{background:radial-gradient(ellipse at 50% 78%,#123a3d 34%,#1b3a3d 36%);border-color:var(--mint)}
-.type-sentence{font-size:18px;line-height:1.7;background:#09111a;border:1px solid rgba(120,153,255,.16);border-radius:10px;padding:16px;min-height:92px}
+.type-sentence{font-size:18px;line-height:1.7;background:#09111a;border:1px solid rgba(120,153,255,.16);border-radius:10px;padding:16px;min-height:92px;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal}
 .type-sentence .ok{color:var(--mint)}.type-sentence .bad{color:#ff7b93;background:rgba(255,90,120,.14)}
 .type-sentence .cur{text-decoration:underline;text-underline-offset:4px}
 #type-input{width:100%;margin-top:12px;background:#0c1018;color:var(--text);border:1px solid #33465a;border-radius:8px;padding:13px;font:15px var(--sans)}
